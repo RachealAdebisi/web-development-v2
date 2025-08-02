@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Enhanced HTML5 Form Example</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 2rem;
+            background: #fafafa;
+            color: #222;
+        }
+        header, main, aside, footer {
+            margin-bottom: 2rem;
+        }
+        header h1 {
+            margin-bottom: 0.2em;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 1em;
+        }
+        nav ul li {
+            display: inline;
+        }
+        section {
+            background: #fff;
+            padding: 1rem;
+            border-radius: .5rem;
+            box-shadow: 0 0 10px #ddd;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1em;
+            margin-bottom: 1em;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: .5em;
+            text-align: left;
+        }
+        th {
+            background: #eee;
+        }
+        label {
+            font-weight: bold;
+            margin-top: 1em;
+            display: block;
+        }
+        .form-group {
+            margin-bottom: 1em;
+        }
+        .inline-group {
+            display: flex;
+            gap: 1em;
+            align-items: center;
+        }
+        input[type="submit"] {
+            padding: .5em 2em;
+            background: #0078d7;
+            color: #fff;
+            border: none;
+            border-radius: .25em;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+        input[type="submit"]:hover {
+            background: #005fa3;
+        }
+        .media-content img {
+            max-width: 200px;
+            border-radius: .25em;
+        }
+        .media-content video {
+            max-width: 100%;
+            border-radius: .25em;
+        }
+        @media (max-width: 600px) {
+            nav ul {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Enhanced Registration Form Demo</h1>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#media">Media</a></li>
+                <li><a href="#register">Register</a></li>
+                <li><a href="#info-table">Info Table</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="features" aria-labelledby="features-heading">
+            <h2 id="features-heading">Form Features</h2>
+            <ul>
+                <li>Accessible, semantic layout with <code>&lt;section&gt;</code>, <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, and <code>&lt;footer&gt;</code></li>
+                <li>Input types: text, email, password, tel, number, url, date, time, color, range, file, radio, checkbox, select, textarea</li>
+                <li>Attributes: <strong>placeholder</strong>, <strong>required</strong>, <strong>autocomplete</strong>, <strong>readonly</strong></li>
+                <li>HTML5 validation: custom error messages, required fields, pattern matching, min/max values</li>
+                <li>Media: responsive image and video included</li>
+            </ul>
+        </section>
+
+        <aside class="media-content" id="media" aria-labelledby="media-heading">
+            <h2 id="media-heading">Welcome Media</h2>
+            <figure>
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Sample registration illustration">
+                <figcaption>Register with confidence!</figcaption>
+            </figure>
+            <video controls poster="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80">
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </aside>
+
+        <section id="info-table" aria-labelledby="info-table-heading">
+            <h2 id="info-table-heading">Sample Info Table</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Field</th>
+                        <th>Type</th>
+                        <th>Required</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Name</td>
+                        <td>Text</td>
+                        <td>Yes</td>
+                        <td>Your full name</td>
+                    </tr>
+                    <tr>
+                        <td>Email</td>
+                        <td>Email</td>
+                        <td>Yes</td>
+                        <td>For notifications</td>
+                    </tr>
+                    <tr>
+                        <td>Password</td>
+                        <td>Password</td>
+                        <td>Yes</td>
+                        <td>At least 8 characters, 1 number</td>
+                    </tr>
+                    <tr>
+                        <td>Profile Photo</td>
+                        <td>File</td>
+                        <td>No</td>
+                        <td>Upload a picture</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="register" aria-labelledby="register-heading">
+            <h2 id="register-heading">Complete Registration Form</h2>
+            <form action="#" method="post" autocomplete="on" aria-describedby="form-desc" novalidate>
+                <p id="form-desc">Please fill out all required fields. Fields marked <span aria-label="required">*</span> are mandatory.</p>
+
+                <div class="form-group">
+                    <label for="fullname">Full Name <span aria-label="required">*</span></label>
+                    <input type="text" id="fullname" name="fullname" placeholder="Jane Doe" required autocomplete="name">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address <span aria-label="required">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="jane@example.com" required autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <label for="pwd">Password <span aria-label="required">*</span></label>
+                    <input type="password" id="pwd" name="pwd"
+                        placeholder="At least 8 chars, 1 number" required
+                        pattern="(?=.*\d).{8,}"
+                        title="Password must be at least 8 characters and contain at least one number"
+                        autocomplete="new-password">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+1 555 123456" pattern="^\+?\d{1,3} ?\d{3,}$" autocomplete="tel">
+                </div>
+
+                <div class="form-group">
+                    <label for="website">Website</label>
+                    <input type="url" id="website" name="website" placeholder="https://your-site.com" autocomplete="url">
+                </div>
+
+                <div class="form-group inline-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" name="dob" min="1920-01-01" max="2020-12-31">
+                    <label for="regtime">Registration Time</label>
+                    <input type="time" id="regtime" name="regtime">
+                </div>
+
+                <div class="form-group">
+                    <label for="color">Favorite Color</label>
+                    <input type="color" id="color" name="color" value="#0078d7" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="profilepic">Profile Photo</label>
+                    <input type="file" id="profilepic" name="profilepic" accept="image/*">
+                </div>
+
+                <div class="form-group">
+                    <label for="rating">How likely are you to recommend us? (1-10)</label>
+                    <input type="range" id="rating" name="rating" min="1" max="10" value="5" step="1">
+                </div>
+
+                <fieldset>
+                    <legend>Choose your interests</legend>
+                    <div class="inline-group">
+                        <label><input type="checkbox" name="interests" value="tech"> Tech</label>
+                        <label><input type="checkbox" name="interests" value="music"> Music</label>
+                        <label><input type="checkbox" name="interests" value="sports"> Sports</label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Gender</legend>
+                    <div class="inline-group">
+                        <label><input type="radio" name="gender" value="female" required> Female</label>
+                        <label><input type="radio" name="gender" value="male" required> Male</label>
+                        <label><input type="radio" name="gender" value="other" required> Other</label>
+                    </div>
+                </fieldset>
+
+                <div class="form-group">
+                    <label for="country">Country</label>
+                    <select id="country" name="country" autocomplete="country">
+                        <option value="">Select country</option>
+                        <option value="US">United States</option>
+                        <option value="CA">Canada</option>
+                        <option value="GB">United Kingdom</option>
+                        <option value="NG">Nigeria</option>
+                        <option value="IN">India</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bio">Short Bio</label>
+                    <textarea id="bio" name="bio" rows="4" maxlength="300" placeholder="Tell us about yourself"></textarea>
+                </div>
+
+                <input type="submit" value="Register">
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <small>&copy; 2025 Enhanced Form Demo. All rights reserved.</small>
+    </footer>
+</body>
+</html>
